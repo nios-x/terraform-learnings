@@ -1,5 +1,5 @@
 resource "aws_key_pair" "mykey" {
-  key_name   = "terra_keyec2"
+  key_name   = "terra_keyec2-${terraform.workspace}"
   public_key = file("id_rsa.pub")
 }
 
@@ -7,7 +7,7 @@ resource "aws_default_vpc" "default_vpc" {
 }
 
 resource "aws_security_group" "my_sc_grp" {
-  name        = "allow_tls"
+  name        = "allow_tls-${terraform.workspace}"
   description = "Allow SSH and HTTP inbound traffic"
   vpc_id      = aws_default_vpc.default_vpc.id
 
